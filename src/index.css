@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-desk: #e5e7eb;
+  --color-sheet: #ffffff;
+  --color-masthead-box: #e6e7e9;
+  --color-toolbar: #f5f5f5;
+  --color-journal-ink: #111111;
+  --color-journal-muted: #4b5563;
+  --color-journal-rule: #9ca3af;
+  --color-journal-rule-light: #d1d5db;
+  --color-journal-blue: #0073a8;
+  --color-journal-blue-hover: #005885;
+  --color-journal-orange: #d95d16;
+
+  --color-dark-desk: #0f1012;
+  --color-dark-sheet: #18191c;
+  --color-dark-masthead-box: #25272c;
+  --color-dark-toolbar: #1f2024;
+  --color-dark-ink: #f1f0ec;
+  --color-dark-muted: #b3b6bd;
+  --color-dark-rule: #4a4d55;
+  --color-dark-rule-light: #35373d;
+  --color-dark-blue: #5bb5e0;
+  --color-dark-blue-hover: #82c8ea;
+  --color-dark-orange: #f08a4b;
+
+  --color-ny-sky: #0d1930;
+  --color-ny-ink: #f3ede0;
+  --color-ny-gold: #c9b27c;
+  --color-ny-muted: #a6b2c6;
+  --color-ny-rule: #334563;
+  --color-ny-rule-light: #24334d;
+
+  --font-journal-serif: "STIX Two Text", "Noto Serif TC", "Times New Roman", Georgia, "PMingLiU", serif;
+  --font-journal-sans: "Helvetica Neue", Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-desk);
+    color: var(--color-journal-ink);
+  }
+
+  html.dark {
+    background-color: var(--color-dark-desk);
+    color: var(--color-dark-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-journal-serif);
+    background-color: var(--color-desk);
+    color: var(--color-journal-ink);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: var(--color-dark-desk);
+    color: var(--color-dark-ink);
+  }
+}
+
+@layer utilities {
+  .font-journal {
+    font-family: var(--font-journal-serif);
+  }
+
+  .font-ui {
+    font-family: var(--font-journal-sans);
+  }
+
+  .journal-spaced-label {
+    letter-spacing: 0.24em;
+    font-size: 0.7rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .paper-sheet-shadow {
+    box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .dark .paper-sheet-shadow {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  @keyframes tree-nudge {
+    0%,
+    78%,
+    100% {
+      transform: rotate(0deg);
+    }
+    82% {
+      transform: rotate(-5deg);
+    }
+    86% {
+      transform: rotate(5deg);
+    }
+    90% {
+      transform: rotate(-3deg);
+    }
+    94% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes tree-shake {
+    0%,
+    100% {
+      transform: rotate(0deg) scale(1, 1);
+    }
+    12% {
+      transform: rotate(-11deg) scale(1.04, 0.96);
+    }
+    26% {
+      transform: rotate(11deg) scale(0.98, 1.04);
+    }
+    40% {
+      transform: rotate(-10deg) scale(1.03, 0.97);
+    }
+    55% {
+      transform: rotate(9deg) scale(0.99, 1.03);
+    }
+    70% {
+      transform: rotate(-6deg) scale(1.02, 0.98);
+    }
+    84% {
+      transform: rotate(5deg) scale(1, 1.01);
+    }
+  }
+
+  @keyframes slip-spit-expand {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.2, 0.14) rotate(-8deg);
+    }
+    18% {
+      opacity: 1;
+      transform: translate(-8%, -96%) scale(0.56, 0.36) rotate(14deg);
+    }
+    46% {
+      opacity: 1;
+      transform: translate(44%, -138%) scale(0.86, 0.56) rotate(8deg);
+    }
+    74% {
+      opacity: 1;
+      transform: translate(58%, -104%) scale(1.22, 1.08) rotate(2deg);
+    }
+    100% {
+      opacity: 0.96;
+      transform: translate(62%, -88%) scale(1.52, 1.44) rotate(0deg);
+    }
+  }
+
+  @keyframes slip-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes ny-twinkle {
+    0%,
+    100% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes ny-city-burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.25);
+    }
+    25% {
+      opacity: 0.95;
+      transform: scale(0.95);
+    }
+    70% {
+      opacity: 0.5;
+      transform: scale(1.25);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+  }
+
+  @keyframes ny-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-tree-nudge {
+    animation: tree-nudge 4.5s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+
+  .animate-tree-shake {
+    animation: tree-shake 680ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    transform-origin: center bottom;
+  }
+
+  .animate-slip-spit-expand {
+    animation: slip-spit-expand 870ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: center center;
+  }
+
+  .animate-slip-reveal {
+    animation: slip-reveal 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-ny-fade-in {
+    animation: ny-fade-in 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .postcard-flip-scene {
+    perspective: 1600px;
+  }
+
+  .postcard-flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .postcard-flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .postcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .postcard-face-back {
+    transform: rotateY(180deg);
+  }
+
+  @keyframes postcard-swap-fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .postcard-swap-fade {
+    animation: postcard-swap-fade 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Quiet champagne-gold floating wish stars (normal journal only) */
+  .wish-star-btn {
+    color: #b5944c;
+    filter: drop-shadow(0 0 6px rgba(181, 148, 76, 0.42));
+    transition: transform 240ms ease, filter 240ms ease, color 240ms ease, opacity 240ms ease;
+  }
+
+  .dark .wish-star-btn {
+    color: #dcc68e;
+    filter: drop-shadow(0 0 9px rgba(220, 198, 142, 0.52));
+  }
+
+  .wish-star-btn:hover,
+  .wish-star-highlighted {
+    color: #9e7b2e;
+    filter: drop-shadow(0 0 12px rgba(184, 150, 74, 0.8));
+  }
+
+  .dark .wish-star-btn:hover,
+  .dark .wish-star-highlighted {
+    color: #f6e9c4;
+    filter: drop-shadow(0 0 15px rgba(246, 233, 196, 0.85));
+  }
+
+  @keyframes wish-twinkle {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 5px rgba(181, 148, 76, 0.28));
+    }
+    50% {
+      filter: drop-shadow(0 0 10px rgba(181, 148, 76, 0.62));
+    }
+  }
+
+  @keyframes wish-twinkle-dark {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 6px rgba(220, 198, 142, 0.34));
+    }
+    50% {
+      filter: drop-shadow(0 0 13px rgba(220, 198, 142, 0.72));
+    }
+  }
+
+  .wish-twinkle {
+    animation: wish-twinkle 5.6s ease-in-out infinite;
+  }
+
+  .dark .wish-twinkle {
+    animation-name: wish-twinkle-dark;
+  }
+
+  @keyframes annual-card-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-5px);
+    }
+    40% {
+      transform: translateX(5px);
+    }
+    60% {
+      transform: translateX(-3px);
+    }
+    80% {
+      transform: translateX(3px);
+    }
+  }
+
+  .annual-card-shake {
+    animation: annual-card-shake 380ms ease-in-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-tree-nudge,
+    .animate-tree-shake,
+    .animate-slip-spit-expand,
+    .animate-slip-reveal,
+    .animate-ny-fade-in,
+    .postcard-swap-fade,
+    .wish-twinkle,
+    .annual-card-shake {
+      animation: none !important;
+    }
+
+    .postcard-flip-card {
+      transition: none;
+    }
+
+    .ny-city-firework,
+    .ny-fortune-slip {
+      display: none;
+    }
+
+    .ny-star {
+      animation: none !important;
+    }
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

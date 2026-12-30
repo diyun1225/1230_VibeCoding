@@ -1,0 +1,6 @@
+{
+  "name": "測試網頁",
+  "description": "簡易測試網頁",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
